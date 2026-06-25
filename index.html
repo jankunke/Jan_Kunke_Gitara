@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jan Kunke — Lekcje gitary w Poznaniu</title>
+<meta name="description" content="Lekcje gitary w Poznaniu i online. Nauka od podstaw, akompaniament, ulubione utwory. Indywidualne podejście dla każdego ucznia.">
+<style>
+  :root{
+    --pomarancz:#ff6b35;
+    --pomarancz-ciemny:#e8521e;
+    --zloto:#ffb627;
+    --grafit:#2b2118;
+    --krem:#fff8f0;
+    --krem2:#ffefe0;
+    --tekst:#3a2e24;
+    --szary:#6b5d50;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--tekst);
+    background:var(--krem);
+    line-height:1.65;
+  }
+  h1,h2,h3{line-height:1.2;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+
+  /* NAWIGACJA */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,248,240,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #f0ddc8;
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1000px;margin:0 auto}
+  .logo{font-weight:800;font-size:1.25rem;color:var(--pomarancz-ciemny)}
+  .logo span{color:var(--grafit)}
+  .menu{display:flex;gap:28px;font-weight:600}
+  .menu a{transition:color .2s}
+  .menu a:hover{color:var(--pomarancz)}
+  .menu-btn{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--grafit)}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,var(--pomarancz) 0%,var(--zloto) 100%);
+    color:#fff;text-align:center;padding:90px 0 100px;
+  }
+  .hero .emoji{font-size:3.5rem}
+  .hero h1{font-size:2.8rem;margin:12px 0 8px;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .hero p.lead{font-size:1.25rem;max-width:600px;margin:0 auto 28px;opacity:.97}
+  .btn{
+    display:inline-block;background:#fff;color:var(--pomarancz-ciemny);
+    padding:14px 32px;border-radius:50px;font-weight:700;font-size:1.05rem;
+    box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+  .btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none;margin-left:10px}
+
+  /* O MNIE */
+  .omnie{background:var(--krem)}
+  h2.tytul{font-size:2rem;text-align:center;margin-bottom:10px;color:var(--grafit)}
+  h2.tytul span{color:var(--pomarancz)}
+  .podtytul{text-align:center;color:var(--szary);max-width:560px;margin:0 auto 48px}
+  .omnie-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center}
+  .foto{
+    aspect-ratio:1;border-radius:24px;
+    background:linear-gradient(135deg,var(--krem2),#ffe0c2);
+    display:flex;align-items:center;justify-content:center;font-size:5rem;
+    box-shadow:0 10px 30px rgba(255,107,53,.15);
+  }
+  .omnie p{margin-bottom:14px;color:var(--tekst)}
+
+  /* OFERTA */
+  .oferta{background:var(--krem2)}
+  .karty{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .karta{
+    background:#fff;border-radius:18px;padding:32px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s;
+  }
+  .karta:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(255,107,53,.18)}
+  .karta .ikona{font-size:2.4rem;margin-bottom:12px}
+  .karta h3{font-size:1.2rem;margin-bottom:8px;color:var(--grafit)}
+  .karta p{color:var(--szary);font-size:.97rem}
+
+  /* CENNIK */
+  .cennik{background:var(--krem)}
+  .plany{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{
+    background:#fff;border:2px solid #f0ddc8;border-radius:18px;padding:34px 26px;text-align:center;
+    display:flex;flex-direction:column;
+  }
+  .plan.polecany{border-color:var(--pomarancz);position:relative;box-shadow:0 12px 30px rgba(255,107,53,.18)}
+  .plan.polecany .znacznik{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--pomarancz);color:#fff;font-size:.78rem;font-weight:700;
+    padding:5px 16px;border-radius:50px;letter-spacing:.5px;
+  }
+  .plan h3{font-size:1.15rem;color:var(--grafit);margin-bottom:6px}
+  .cena{font-size:2.4rem;font-weight:800;color:var(--pomarancz-ciemny);margin:10px 0 4px}
+  .cena small{font-size:.95rem;color:var(--szary);font-weight:500}
+  .plan ul{list-style:none;text-align:left;margin:18px 0 24px;flex:1}
+  .plan li{padding:7px 0;color:var(--tekst);font-size:.95rem}
+  .plan li::before{content:"🎵 ";}
+  .plan .btn{background:var(--pomarancz);color:#fff;width:100%;box-shadow:none}
+  .plan .btn:hover{background:var(--pomarancz-ciemny)}
+
+  /* KONTAKT */
+  .kontakt{background:var(--grafit);color:var(--krem);text-align:center}
+  .kontakt h2{color:#fff}
+  .kontakt .podtytul{color:#d8c8b8}
+  .kontakt-linki{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:18px}
+  .kontakt-linki a{
+    background:rgba(255,255,255,.08);padding:16px 26px;border-radius:14px;
+    font-weight:600;transition:background .2s;border:1px solid rgba(255,255,255,.12);
+  }
+  .kontakt-linki a:hover{background:var(--pomarancz)}
+
+  footer{background:#1f1812;color:#9a8a7a;text-align:center;padding:28px 24px;font-size:.9rem}
+
+  /* RESPONSYWNOŚĆ */
+  @media(max-width:760px){
+    .menu{
+      display:none;position:absolute;top:64px;left:0;right:0;
+      flex-direction:column;background:var(--krem);padding:16px 24px;gap:14px;
+      border-bottom:1px solid #f0ddc8;
+    }
+    .menu.open{display:flex}
+    .menu-btn{display:block}
+    .hero h1{font-size:2rem}
+    .omnie-grid,.karty,.plany{grid-template-columns:1fr}
+    .btn.ghost{margin-left:0;margin-top:12px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Jan Kunke <span>· Gitara</span></div>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <div class="menu" id="menu">
+      <a href="#omnie" onclick="zamknij()">O mnie</a>
+      <a href="#oferta" onclick="zamknij()">Oferta</a>
+      <a href="#cennik" onclick="zamknij()">Cennik</a>
+      <a href="#kontakt" onclick="zamknij()">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:70px">
+  <div class="wrap">
+    <div class="emoji">🎸</div>
+    <h1>Naucz się grać na gitarze</h1>
+    <p class="lead">Indywidualne lekcje gitary w Poznaniu i online dla uczniów <strong>od 10. roku życia</strong> — rozpoczynających grę oraz średniozaawansowanych. Od pierwszego chwytu po Twoje ulubione utwory, w Twoim tempie.</p>
+    <a href="#kontakt" class="btn">Umów pierwszą lekcję</a>
+    <a href="#oferta" class="btn ghost">Zobacz ofertę</a>
+  </div>
+</section>
+
+<!-- O MNIE -->
+<section class="omnie" id="omnie">
+  <div class="wrap">
+    <h2 class="tytul">Cześć, jestem <span>Jan</span></h2>
+    <p class="podtytul">Gitarzysta z pasją, który chce zarazić Cię miłością do muzyki.</p>
+    <div class="omnie-grid">
+      <div class="foto">🎶</div>
+      <div>
+        <p>Gram na gitarze od lat i wiem, jak wielką radość daje zagranie pierwszej piosenki od początku do końca. Jestem studentem w Poznaniu i postanowiłem dzielić się tym, co kocham — nauczać gry na gitarze osoby w każdym wieku.</p>
+        <p>Na lekcjach stawiam na <strong>luźną atmosferę</strong> i praktykę. Uczymy się na utworach, które naprawdę chcesz grać, a teorię dawkuję tyle, ile faktycznie potrzebujesz. Każdy plan dopasowuję do Ciebie — nieważne, czy nigdy nie trzymałeś gitary w ręku, czy chcesz dopracować technikę.</p>
+        <p>Moim celem jest mała <strong>szkoła muzyczna</strong>, w której każdy poczuje, że muzyka jest dla niego. Dołącz na początku tej drogi! 🚀</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <h2 class="tytul">Co mogę Ci <span>zaoferować</span></h2>
+    <p class="podtytul">Lekcje dla uczniów od 10. roku życia — zarówno tych rozpoczynających grę na gitarze, jak i średniozaawansowanych.</p>
+    <div class="karty">
+      <div class="karta">
+        <div class="ikona">🌱</div>
+        <h3>Dla początkujących</h3>
+        <p>Pierwsze chwyty, podstawy rytmu i Twoja pierwsza piosenka. Zaczynamy od zera, bez presji.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona">🔥</div>
+        <h3>Dla średniozaawansowanych</h3>
+        <p>Technika, nowe gatunki, kostka i palce, czytanie tabulatur. Wskoczymy na wyższy poziom.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona">💻</div>
+        <h3>Lekcje online</h3>
+        <p>Wygodne zajęcia przez kamerkę z dowolnego miejsca. Ta sama jakość, zero dojazdów.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona">🎯</div>
+        <h3>Twoje ulubione utwory</h3>
+        <p>Przynieś piosenkę, którą chcesz zagrać — rozłożymy ją na części i nauczymy się jej razem.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona">🎼</div>
+        <h3>Podstawy teorii</h3>
+        <p>Akordy, gama, koło kwintowe — tyle teorii, ile potrzeba, żeby grać świadomie.</p>
+      </div>
+      <div class="karta">
+        <div class="ikona">🎤</div>
+        <h3>Akompaniament</h3>
+        <p>Chcesz grać i śpiewać przy ognisku? Nauczę Cię akompaniować do ulubionych kawałków.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CENNIK -->
+<section class="cennik" id="cennik">
+  <div class="wrap">
+    <h2 class="tytul">Cennik <span>lekcji</span></h2>
+    <p class="podtytul">Przejrzysta cena, bez ukrytych kosztów.</p>
+    <div class="plany" style="max-width:380px;margin:0 auto;grid-template-columns:1fr">
+      <div class="plan polecany">
+        <div class="znacznik">LEKCJA INDYWIDUALNA</div>
+        <h3>Lekcja gitary</h3>
+        <div class="cena">90 zł<small> / 60 min</small></div>
+        <ul>
+          <li>Pełna godzina nauki</li>
+          <li>Online lub w Poznaniu</li>
+          <li>Dla początkujących i średniozaawansowanych</li>
+          <li>Elastyczne terminy</li>
+        </ul>
+        <a href="#kontakt" class="btn">Umów lekcję</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <h2 class="tytul">Zagrajmy <span>razem</span></h2>
+    <p class="podtytul">Masz pytania albo chcesz umówić pierwszą lekcję? Napisz do mnie!</p>
+    <div class="kontakt-linki">
+      <a href="mailto:jan.kunke@kunkeconsulting.pl">✉️ jan.kunke@kunkeconsulting.pl</a>
+      <a href="tel:+48519805292">📞 519 805 292</a>
+    </div>
+    <p class="podtytul" style="margin-top:30px;font-size:.88rem">📍 Poznań i okolice · lekcje stacjonarne i online</p>
+  </div>
+</section>
+
+<footer>
+  © <span id="rok"></span> Jan Kunke · Lekcje gitary w Poznaniu. Stworzone z pasją do muzyki 🎸
+</footer>
+
+<script>
+  document.getElementById('rok').textContent = new Date().getFullYear();
+  function zamknij(){ document.getElementById('menu').classList.remove('open'); }
+</script>
+</body>
+</html>
